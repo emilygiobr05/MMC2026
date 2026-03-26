@@ -8,11 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Inter', sans-serif;
@@ -31,7 +27,7 @@
             background-color: #ffffff;
         }
 
-        /* Sidebar */
+        /* ── Sidebar ── */
         .sidebar {
             width: 256px;
             background-color: #ffffff;
@@ -46,9 +42,7 @@
             transition: all 0.3s ease;
         }
 
-        .sidebar.collapsed {
-            width: 80px;
-        }
+        .sidebar.collapsed { width: 80px; }
 
         .sidebar-logo {
             height: 80px;
@@ -70,6 +64,7 @@
             color: white;
             font-weight: bold;
             font-size: 14px;
+            flex-shrink: 0;
         }
 
         .logo-text {
@@ -80,9 +75,7 @@
             white-space: nowrap;
         }
 
-        .sidebar.collapsed .logo-text {
-            display: none;
-        }
+        .sidebar.collapsed .logo-text { display: none; }
 
         .sidebar-nav {
             flex: 1;
@@ -105,46 +98,39 @@
             font-weight: 500;
         }
 
-        .nav-item:hover {
-            background-color: #f3f4f6;
-        }
+        .nav-item:hover { background-color: #f3f4f6; }
+        .nav-item.active { background-color: #1e3a8a; color: white; }
 
-        .nav-item.active {
-            background-color: #1e3a8a;
-            color: white;
-        }
-
-        .nav-icon {
-            width: 20px;
-            height: 20px;
-            flex-shrink: 0;
-        }
-
-        .nav-label {
-            white-space: nowrap;
-        }
-
-        .sidebar.collapsed .nav-label {
-            display: none;
-        }
+        .nav-icon { width: 20px; height: 20px; flex-shrink: 0; }
+        .nav-label { white-space: nowrap; }
+        .sidebar.collapsed .nav-label { display: none; }
 
         .sidebar-footer {
             border-top: 1px solid #e5e7eb;
             padding: 0.75rem;
         }
 
-        /* Main Content */
+        /* Sidebar overlay (mobile) */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 39;
+        }
+        .sidebar-overlay.show { display: block; }
+
+        /* ── Main Content ── */
         .main-content {
             flex: 1;
             margin-left: 256px;
             display: flex;
             flex-direction: column;
             transition: margin-left 0.3s ease;
+            min-width: 0;
         }
 
-        .sidebar.collapsed ~ .main-content {
-            margin-left: 80px;
-        }
+        .sidebar.collapsed ~ .main-content { margin-left: 80px; }
 
         .top-bar {
             height: 80px;
@@ -158,6 +144,20 @@
             top: 0;
             z-index: 30;
         }
+
+        .top-bar-left { display: flex; align-items: center; gap: 0.75rem; }
+
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            line-height: 1;
+        }
+        .hamburger-btn:hover { background-color: #f3f4f6; }
 
         .top-bar-title {
             font-size: 20px;
@@ -176,6 +176,7 @@
             color: white;
             font-weight: bold;
             font-size: 14px;
+            flex-shrink: 0;
         }
 
         .content-area {
@@ -185,9 +186,7 @@
             padding: 1.5rem;
         }
 
-        .page-header {
-            margin-bottom: 1.5rem;
-        }
+        .page-header { margin-bottom: 1.5rem; }
 
         .page-title {
             font-size: 28px;
@@ -196,26 +195,55 @@
             margin-bottom: 0.5rem;
         }
 
-        .page-subtitle {
-            font-size: 14px;
-            color: #6b7280;
-        }
+        .page-subtitle { font-size: 14px; color: #6b7280; }
 
         .page-actions {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
         }
 
-        /* Cards */
+        .page-actions-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* ── Search bar ── */
+        .search-bar {
+            width: 100%;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.5rem 0.75rem 0.5rem 2.25rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'/%3E%3C/svg%3E") no-repeat 0.6rem center;
+            transition: all 0.2s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30,58,138,0.1);
+        }
+
+        /* ── Cards ── */
         .card {
             background-color: #ffffff;
             border: 1px solid #e5e7eb;
             border-radius: 10px;
             padding: 1.5rem;
             margin-bottom: 1rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
         }
 
         .card-grid {
@@ -258,32 +286,13 @@
             font-size: 24px;
         }
 
-        .stat-icon.blue {
-            background-color: #dbeafe;
-            color: #1e40af;
-        }
+        .stat-icon.blue  { background-color: #dbeafe; color: #1e40af; }
+        .stat-icon.green { background-color: #dcfce7; color: #059669; }
+        .stat-icon.orange{ background-color: #fed7aa; color: #d97706; }
+        .stat-icon.purple{ background-color: #e9d5ff; color: #7c3aed; }
+        .stat-icon.red   { background-color: #fecaca; color: #dc2626; }
 
-        .stat-icon.green {
-            background-color: #dcfce7;
-            color: #059669;
-        }
-
-        .stat-icon.orange {
-            background-color: #fed7aa;
-            color: #d97706;
-        }
-
-        .stat-icon.purple {
-            background-color: #e9d5ff;
-            color: #7c3aed;
-        }
-
-        .stat-icon.red {
-            background-color: #fecaca;
-            color: #dc2626;
-        }
-
-        /* Buttons */
+        /* ── Buttons ── */
         .btn {
             padding: 0.5rem 1rem;
             border: none;
@@ -295,51 +304,35 @@
             display: inline-flex;
             align-items: center;
             gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
         }
 
-        .btn-primary {
-            background-color: #1e3a8a;
-            color: white;
-        }
-
-        .btn-primary:hover {
-            background-color: #1e40af;
-        }
+        .btn-primary { background-color: #1e3a8a; color: white; }
+        .btn-primary:hover { background-color: #1e40af; }
 
         .btn-secondary {
             background-color: #f3f4f6;
             color: #1f2937;
             border: 1px solid #e5e7eb;
         }
+        .btn-secondary:hover { background-color: #e5e7eb; }
 
-        .btn-secondary:hover {
-            background-color: #e5e7eb;
-        }
+        .btn-danger { background-color: #ef4444; color: white; }
+        .btn-danger:hover { background-color: #dc2626; }
 
-        .btn-danger {
-            background-color: #ef4444;
-            color: white;
-        }
+        .btn-success { background-color: #059669; color: white; }
+        .btn-success:hover { background-color: #047857; }
 
-        .btn-danger:hover {
-            background-color: #dc2626;
-        }
+        .btn-small { padding: 0.375rem 0.75rem; font-size: 12px; }
 
-        .btn-small {
-            padding: 0.375rem 0.75rem;
-            font-size: 12px;
-        }
-
-        /* Modal */
+        /* ── Modal ── */
         .modal {
             display: none;
             position: fixed;
             z-index: 50;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
         }
 
         .modal.show {
@@ -356,12 +349,10 @@
             width: 90%;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 20px 25px rgba(0,0,0,0.15);
         }
 
-        .modal-header {
-            margin-bottom: 1.5rem;
-        }
+        .modal-header { margin-bottom: 1.5rem; }
 
         .modal-title {
             font-size: 20px;
@@ -370,18 +361,11 @@
             margin-bottom: 0.25rem;
         }
 
-        .modal-description {
-            font-size: 14px;
-            color: #6b7280;
-        }
+        .modal-description { font-size: 14px; color: #6b7280; }
 
-        .modal-body {
-            margin-bottom: 1.5rem;
-        }
+        .modal-body { margin-bottom: 1.5rem; }
 
-        .form-group {
-            margin-bottom: 1rem;
-        }
+        .form-group { margin-bottom: 1rem; }
 
         .form-label {
             display: block;
@@ -404,13 +388,24 @@
         .form-input:focus, .form-select:focus, .form-textarea:focus {
             outline: none;
             border-color: #1e3a8a;
-            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+            box-shadow: 0 0 0 3px rgba(30,58,138,0.1);
         }
 
-        .form-textarea {
-            resize: vertical;
-            min-height: 100px;
+        .form-input.error, .form-select.error, .form-textarea.error {
+            border-color: #ef4444 !important;
+            box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
         }
+
+        .form-error {
+            color: #ef4444;
+            font-size: 12px;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-error.show { display: block; }
+
+        .form-textarea { resize: vertical; min-height: 100px; }
 
         .modal-footer {
             display: flex;
@@ -418,7 +413,7 @@
             justify-content: flex-end;
         }
 
-        /* Badge */
+        /* ── Badge ── */
         .badge {
             display: inline-block;
             padding: 0.25rem 0.75rem;
@@ -427,31 +422,14 @@
             font-weight: 600;
         }
 
-        .badge-alta {
-            background-color: #fee2e2;
-            color: #991b1b;
-        }
+        .badge-alta  { background-color: #fee2e2; color: #991b1b; }
+        .badge-media { background-color: #fef3c7; color: #92400e; }
+        .badge-baixa { background-color: #dcfce7; color: #166534; }
 
-        .badge-media {
-            background-color: #fef3c7;
-            color: #92400e;
-        }
+        /* ── Table ── */
+        .table-container { overflow-x: auto; }
 
-        .badge-baixa {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-
-        /* Table */
-        .table-container {
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-        }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
         th {
             background-color: #f9fafb;
@@ -462,16 +440,11 @@
             border-bottom: 2px solid #e5e7eb;
         }
 
-        td {
-            padding: 0.75rem;
-            border-bottom: 1px solid #e5e7eb;
-        }
+        td { padding: 0.75rem; border-bottom: 1px solid #e5e7eb; }
 
-        tr:hover {
-            background-color: #f9fafb;
-        }
+        tr:hover { background-color: #f9fafb; }
 
-        /* Progress Bar */
+        /* ── Progress Bar ── */
         .progress-bar {
             width: 100%;
             height: 8px;
@@ -487,7 +460,7 @@
             transition: width 0.3s ease;
         }
 
-        /* Tabs */
+        /* ── Tabs ── */
         .tabs {
             display: flex;
             border-bottom: 2px solid #e5e7eb;
@@ -503,191 +476,257 @@
             transition: all 0.2s ease;
         }
 
-        .tab:hover {
-            color: #1f2937;
-        }
+        .tab:hover { color: #1f2937; }
+        .tab.active { color: #1e3a8a; border-bottom-color: #1e3a8a; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
 
-        .tab.active {
-            color: #1e3a8a;
-            border-bottom-color: #1e3a8a;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .sidebar {
-                width: 80px;
-            }
-
-            .logo-text, .nav-label {
-                display: none;
-            }
-
-            .main-content {
-                margin-left: 80px;
-            }
-
-            .card-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .top-bar {
-                padding: 0 1rem;
-            }
-
-            .content-area {
-                padding: 1rem;
-            }
-        }
-
-        .hidden {
-            display: none;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mt-2 {
-            margin-top: 0.5rem;
-        }
-
-        .mb-2 {
-            margin-bottom: 0.5rem;
-        }
-
-        .mb-4 {
-            margin-bottom: 1rem;
-        }
-
-        .gap-2 {
+        /* ── Toast ── */
+        .toast-container {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
             gap: 0.5rem;
         }
 
-        .flex {
+        .toast {
+            min-width: 280px;
+            max-width: 360px;
+            padding: 0.875rem 1.25rem;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
             display: flex;
+            align-items: center;
+            gap: 0.625rem;
+            animation: toastIn 0.3s ease;
+            transition: opacity 0.3s ease, transform 0.3s ease;
         }
 
-        .items-center {
+        .toast.hide {
+            opacity: 0;
+            transform: translateX(100%);
+        }
+
+        .toast.success { background-color: #059669; }
+        .toast.error   { background-color: #dc2626; }
+        .toast.info    { background-color: #1e40af; }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(100%); }
+            to   { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ── Confirm Dialog ── */
+        #confirm-dialog .modal-content { max-width: 400px; }
+
+        #confirm-dialog-message {
+            font-size: 15px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        /* ── Liderados Tags ── */
+        .liderados-section {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .liderados-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .liderados-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.375rem;
+            margin-bottom: 0.5rem;
+            min-height: 24px;
+        }
+
+        .liderado-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 0.2rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .liderado-remove {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #1e40af;
+            font-size: 14px;
+            line-height: 1;
+            padding: 0;
+            display: flex;
             align-items: center;
         }
 
-        .justify-between {
-            justify-content: space-between;
+        .liderado-remove:hover { color: #dc2626; }
+
+        .liderado-add-form {
+            display: flex;
+            gap: 0.375rem;
         }
 
-        .flex-wrap {
-            flex-wrap: wrap;
-        }
-
-        .grid-cols-2 {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 1rem;
-        }
-
-        .text-sm {
-            font-size: 12px;
-        }
-
-        .text-muted {
-            color: #6b7280;
-        }
-
-        .font-bold {
-            font-weight: bold;
-        }
-
-        .rounded {
+        .liderado-input {
+            flex: 1;
+            padding: 0.35rem 0.6rem;
+            border: 1px solid #d1d5db;
             border-radius: 6px;
+            font-size: 13px;
+            font-family: 'Inter', sans-serif;
         }
 
-        .p-3 {
-            padding: 0.75rem;
+        .liderado-input:focus {
+            outline: none;
+            border-color: #1e3a8a;
         }
 
-        .p-4 {
-            padding: 1rem;
+        /* ── WA Link ── */
+        .wa-link {
+            color: #059669;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .wa-link:hover { text-decoration: underline; }
+
+        /* ── Responsive / Mobile ── */
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                width: 256px;
+            }
+
+            .sidebar.mobile-open {
+                transform: translateX(0);
+            }
+
+            .sidebar.collapsed {
+                width: 256px;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.collapsed .logo-text,
+            .sidebar.collapsed .nav-label {
+                display: block;
+            }
+
+            .logo-text, .nav-label { display: block; }
+
+            .main-content { margin-left: 0 !important; }
+
+            .hamburger-btn { display: flex; }
+
+            .card-grid { grid-template-columns: 1fr; }
+
+            .top-bar { padding: 0 1rem; }
+
+            .content-area { padding: 1rem; }
+
+            .grid-cols-2 { grid-template-columns: 1fr; }
         }
 
-        .bg-secondary {
-            background-color: #f3f4f6;
-        }
-
-        .border {
-            border: 1px solid #e5e7eb;
-        }
-
-        .space-y-2 > * + * {
-            margin-top: 0.5rem;
-        }
-
-        .space-y-3 > * + * {
-            margin-top: 0.75rem;
-        }
-
-        .space-y-4 > * + * {
-            margin-top: 1rem;
-        }
+        /* ── Utility ── */
+        .hidden  { display: none !important; }
+        .text-center { text-align: center; }
+        .mt-2    { margin-top: 0.5rem; }
+        .mb-2    { margin-bottom: 0.5rem; }
+        .mb-4    { margin-bottom: 1rem; }
+        .gap-2   { gap: 0.5rem; }
+        .flex    { display: flex; }
+        .items-center { align-items: center; }
+        .items-start  { align-items: flex-start; }
+        .justify-between { justify-content: space-between; }
+        .flex-wrap   { flex-wrap: wrap; }
+        .grid-cols-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+        .text-sm     { font-size: 12px; }
+        .text-muted  { color: #6b7280; }
+        .font-bold   { font-weight: bold; }
+        .rounded     { border-radius: 6px; }
+        .p-3         { padding: 0.75rem; }
+        .p-4         { padding: 1rem; }
+        .bg-secondary { background-color: #f3f4f6; }
+        .border      { border: 1px solid #e5e7eb; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-4 > * + * { margin-top: 1rem; }
     </style>
 </head>
 <body>
     <div class="container-main">
+
+        <!-- Sidebar overlay (mobile) -->
+        <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeMobileSidebar()"></div>
+
         <!-- Sidebar -->
-        <div class="sidebar" id="sidebar">
+        <nav class="sidebar" id="sidebar" aria-label="Navegação principal">
             <div class="sidebar-logo">
-                <div class="logo-badge">GC</div>
+                <div class="logo-badge" aria-hidden="true">GC</div>
                 <div class="logo-text">Gestão Campanha</div>
             </div>
-            <nav class="sidebar-nav">
+            <div class="sidebar-nav">
                 <a href="#" class="nav-item active" onclick="switchPage('dashboard', event)">
-                    <span class="nav-icon">📊</span>
+                    <span class="nav-icon" aria-hidden="true">📊</span>
                     <span class="nav-label">Dashboard</span>
                 </a>
                 <a href="#" class="nav-item" onclick="switchPage('liderancas', event)">
-                    <span class="nav-icon">👥</span>
+                    <span class="nav-icon" aria-hidden="true">👥</span>
                     <span class="nav-label">Lideranças</span>
                 </a>
                 <a href="#" class="nav-item" onclick="switchPage('veiculos', event)">
-                    <span class="nav-icon">🚗</span>
+                    <span class="nav-icon" aria-hidden="true">��</span>
                     <span class="nav-label">Veículos</span>
                 </a>
                 <a href="#" class="nav-item" onclick="switchPage('logistica', event)">
-                    <span class="nav-icon">📦</span>
+                    <span class="nav-icon" aria-hidden="true">📦</span>
                     <span class="nav-label">Logística</span>
                 </a>
                 <a href="#" class="nav-item" onclick="switchPage('voluntarios', event)">
-                    <span class="nav-icon">🤝</span>
+                    <span class="nav-icon" aria-hidden="true">🤝</span>
                     <span class="nav-label">Voluntários</span>
                 </a>
                 <a href="#" class="nav-item" onclick="switchPage('raio-x', event)">
-                    <span class="nav-icon">📈</span>
+                    <span class="nav-icon" aria-hidden="true">📈</span>
                     <span class="nav-label">Raio-X</span>
                 </a>
-            </nav>
-            <div class="sidebar-footer">
-                <button class="btn btn-secondary btn-small" style="width: 100%;" onclick="toggleSidebar()">
-                    ◀️
-                </button>
             </div>
-        </div>
+            <div class="sidebar-footer">
+                <button type="button" class="btn btn-secondary btn-small" style="width:100%;" onclick="toggleSidebar()">◀️</button>
+            </div>
+        </nav>
 
         <!-- Main Content -->
         <div class="main-content">
-            <div class="top-bar">
-                <h1 class="top-bar-title">Sistema de Gestão de Campanha Eleitoral</h1>
-                <div class="user-avatar">AD</div>
-            </div>
 
-            <div class="content-area">
-                <!-- Dashboard Page -->
+            <header class="top-bar">
+                <div class="top-bar-left">
+                    <button type="button" class="hamburger-btn" id="hamburger-btn"
+                            aria-label="Abrir menu" aria-expanded="false"
+                            onclick="toggleMobileSidebar()">☰</button>
+                    <h1 class="top-bar-title">Sistema de Gestão de Campanha Eleitoral</h1>
+                </div>
+                <div class="user-avatar" aria-label="Usuário: Administrador">AD</div>
+            </header>
+
+            <main class="content-area">
+
+                <!-- ── Dashboard Page ── -->
                 <div id="dashboard-page" class="page">
                     <div class="page-header">
                         <h2 class="page-title">Dashboard</h2>
@@ -700,41 +739,41 @@
                                 <h3>Lideranças Cadastradas</h3>
                                 <div class="stat-value" id="stat-liderancas">0</div>
                             </div>
-                            <div class="stat-icon blue">👥</div>
+                            <div class="stat-icon blue" aria-hidden="true">👥</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Liderados</h3>
                                 <div class="stat-value" id="stat-liderados">0</div>
                             </div>
-                            <div class="stat-icon green">👤</div>
+                            <div class="stat-icon green" aria-hidden="true">👤</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Veículos</h3>
                                 <div class="stat-value" id="stat-veiculos">0</div>
                             </div>
-                            <div class="stat-icon orange">🚗</div>
+                            <div class="stat-icon orange" aria-hidden="true">🚗</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Itens de Logística</h3>
                                 <div class="stat-value" id="stat-logistica">0</div>
                             </div>
-                            <div class="stat-icon purple">📦</div>
+                            <div class="stat-icon purple" aria-hidden="true">📦</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Voluntários</h3>
                                 <div class="stat-value" id="stat-voluntarios">0</div>
                             </div>
-                            <div class="stat-icon red">🤝</div>
+                            <div class="stat-icon red" aria-hidden="true">🤝</div>
                         </div>
                     </div>
 
-                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;">
                         <div class="card">
-                            <h3 style="margin-bottom: 1rem;">Lideranças por Nível</h3>
+                            <h3 style="margin-bottom:1rem;">Lideranças por Nível</h3>
                             <div class="space-y-3">
                                 <div>
                                     <div class="flex justify-between mb-2">
@@ -742,7 +781,7 @@
                                         <span class="text-muted" id="nivel-alta">0</span>
                                     </div>
                                     <div class="progress-bar">
-                                        <div class="progress-fill" id="progress-alta" style="width: 0%"></div>
+                                        <div class="progress-fill" id="progress-alta" style="width:0%"></div>
                                     </div>
                                 </div>
                                 <div>
@@ -751,7 +790,7 @@
                                         <span class="text-muted" id="nivel-media">0</span>
                                     </div>
                                     <div class="progress-bar">
-                                        <div class="progress-fill" id="progress-media" style="width: 0%"></div>
+                                        <div class="progress-fill" id="progress-media" style="width:0%"></div>
                                     </div>
                                 </div>
                                 <div>
@@ -760,33 +799,33 @@
                                         <span class="text-muted" id="nivel-baixa">0</span>
                                     </div>
                                     <div class="progress-bar">
-                                        <div class="progress-fill" id="progress-baixa" style="width: 0%"></div>
+                                        <div class="progress-fill" id="progress-baixa" style="width:0%"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
                         <div class="card">
-                            <h3 style="margin-bottom: 1rem;">Abastecimento Semanal</h3>
+                            <h3 style="margin-bottom:1rem;">Abastecimento Semanal</h3>
                             <div>
                                 <p class="text-sm text-muted">Total Semanal</p>
-                                <p style="font-size: 28px; font-weight: bold; color: #1e3a8a; margin: 0.5rem 0;">R$ <span id="total-abastecimento">0.00</span></p>
+                                <p style="font-size:28px;font-weight:bold;color:#1e3a8a;margin:0.5rem 0;">R$ <span id="total-abastecimento">0.00</span></p>
                             </div>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e5e7eb;">
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;padding-top:1rem;border-top:1px solid #e5e7eb;">
                                 <div>
                                     <p class="text-sm text-muted">Veículos Ativos</p>
-                                    <p style="font-size: 20px; font-weight: bold; margin-top: 0.5rem;" id="veiculos-ativos">0</p>
+                                    <p style="font-size:20px;font-weight:bold;margin-top:0.5rem;" id="veiculos-ativos">0</p>
                                 </div>
                                 <div>
                                     <p class="text-sm text-muted">Média por Veículo</p>
-                                    <p style="font-size: 20px; font-weight: bold; margin-top: 0.5rem;">R$ <span id="media-veiculo">0.00</span></p>
+                                    <p style="font-size:20px;font-weight:bold;margin-top:0.5rem;">R$ <span id="media-veiculo">0.00</span></p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Lideranças Page -->
+                <!-- ── Lideranças Page ── -->
                 <div id="liderancas-page" class="page hidden">
                     <div class="page-header">
                         <h2 class="page-title">Lideranças</h2>
@@ -795,15 +834,22 @@
 
                     <div class="page-actions">
                         <div></div>
-                        <button class="btn btn-primary" onclick="openModal('lideranca-modal')">
-                            ➕ Nova Liderança
-                        </button>
+                        <div class="page-actions-right">
+                            <button type="button" class="btn btn-secondary btn-small" onclick="exportCSV('liderancas')">📥 Exportar CSV</button>
+                            <button type="button" class="btn btn-primary" onclick="openNewModal('lideranca-modal')">➕ Nova Liderança</button>
+                        </div>
+                    </div>
+
+                    <div class="search-bar">
+                        <label for="search-liderancas" class="hidden">Buscar lideranças</label>
+                        <input type="search" class="search-input" id="search-liderancas"
+                               placeholder="🔍 Buscar lideranças..." oninput="renderLiderancas()">
                     </div>
 
                     <div id="liderancas-list"></div>
                 </div>
 
-                <!-- Veículos Page -->
+                <!-- ── Veículos Page ── -->
                 <div id="veiculos-page" class="page hidden">
                     <div class="page-header">
                         <h2 class="page-title">Veículos</h2>
@@ -812,15 +858,22 @@
 
                     <div class="page-actions">
                         <div></div>
-                        <button class="btn btn-primary" onclick="openModal('veiculo-modal')">
-                            ➕ Novo Veículo
-                        </button>
+                        <div class="page-actions-right">
+                            <button type="button" class="btn btn-secondary btn-small" onclick="exportCSV('veiculos')">📥 Exportar CSV</button>
+                            <button type="button" class="btn btn-primary" onclick="openNewModal('veiculo-modal')">➕ Novo Veículo</button>
+                        </div>
+                    </div>
+
+                    <div class="search-bar">
+                        <label for="search-veiculos" class="hidden">Buscar veículos</label>
+                        <input type="search" class="search-input" id="search-veiculos"
+                               placeholder="🔍 Buscar veículos..." oninput="renderVeiculos()">
                     </div>
 
                     <div id="veiculos-list"></div>
                 </div>
 
-                <!-- Logística Page -->
+                <!-- ── Logística Page ── -->
                 <div id="logistica-page" class="page hidden">
                     <div class="page-header">
                         <h2 class="page-title">Logística</h2>
@@ -829,15 +882,22 @@
 
                     <div class="page-actions">
                         <div></div>
-                        <button class="btn btn-primary" onclick="openModal('logistica-modal')">
-                            ➕ Novo Item
-                        </button>
+                        <div class="page-actions-right">
+                            <button type="button" class="btn btn-secondary btn-small" onclick="exportCSV('logistica')">📥 Exportar CSV</button>
+                            <button type="button" class="btn btn-primary" onclick="openNewModal('logistica-modal')">➕ Novo Item</button>
+                        </div>
+                    </div>
+
+                    <div class="search-bar">
+                        <label for="search-logistica" class="hidden">Buscar itens de logística</label>
+                        <input type="search" class="search-input" id="search-logistica"
+                               placeholder="🔍 Buscar itens..." oninput="renderLogistica()">
                     </div>
 
                     <div id="logistica-list"></div>
                 </div>
 
-                <!-- Voluntários Page -->
+                <!-- ── Voluntários Page ── -->
                 <div id="voluntarios-page" class="page hidden">
                     <div class="page-header">
                         <h2 class="page-title">Voluntários</h2>
@@ -846,15 +906,22 @@
 
                     <div class="page-actions">
                         <div></div>
-                        <button class="btn btn-primary" onclick="openModal('voluntario-modal')">
-                            ➕ Novo Voluntário
-                        </button>
+                        <div class="page-actions-right">
+                            <button type="button" class="btn btn-secondary btn-small" onclick="exportCSV('voluntarios')">📥 Exportar CSV</button>
+                            <button type="button" class="btn btn-primary" onclick="openNewModal('voluntario-modal')">➕ Novo Voluntário</button>
+                        </div>
+                    </div>
+
+                    <div class="search-bar">
+                        <label for="search-voluntarios" class="hidden">Buscar voluntários</label>
+                        <input type="search" class="search-input" id="search-voluntarios"
+                               placeholder="🔍 Buscar voluntários..." oninput="renderVoluntarios()">
                     </div>
 
                     <div id="voluntarios-list"></div>
                 </div>
 
-                <!-- Raio-X Page -->
+                <!-- ── Raio-X Page ── -->
                 <div id="raio-x-page" class="page hidden">
                     <div class="page-header">
                         <h2 class="page-title">Raio-X Eleitoral</h2>
@@ -867,72 +934,93 @@
                                 <h3>Lideranças Cadastradas</h3>
                                 <div class="stat-value" id="raio-liderancas">0</div>
                             </div>
-                            <div class="stat-icon blue">👥</div>
+                            <div class="stat-icon blue" aria-hidden="true">👥</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Veículos Ativos</h3>
                                 <div class="stat-value" id="raio-veiculos">0</div>
                             </div>
-                            <div class="stat-icon orange">🚗</div>
+                            <div class="stat-icon orange" aria-hidden="true">🚗</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Itens de Logística</h3>
                                 <div class="stat-value" id="raio-logistica">0</div>
                             </div>
-                            <div class="stat-icon purple">📦</div>
+                            <div class="stat-icon purple" aria-hidden="true">📦</div>
                         </div>
                         <div class="stat-card">
                             <div class="stat-info">
                                 <h3>Voluntários</h3>
                                 <div class="stat-value" id="raio-voluntarios">0</div>
                             </div>
-                            <div class="stat-icon red">🤝</div>
+                            <div class="stat-icon red" aria-hidden="true">🤝</div>
                         </div>
                     </div>
 
                     <div class="card">
-                        <h3 style="margin-bottom: 1rem;">Resumo de Abastecimento por Veículo</h3>
+                        <h3 style="margin-bottom:1rem;">Resumo de Abastecimento por Veículo</h3>
                         <div id="resumo-abastecimento"></div>
                     </div>
 
                     <div class="card">
-                        <h3 style="margin-bottom: 1rem;">Distribuição por Município</h3>
+                        <h3 style="margin-bottom:1rem;">Distribuição por Município</h3>
                         <div id="distribuicao-municipios"></div>
                     </div>
                 </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ── Toast Container ── -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- ── Confirm Dialog ── -->
+    <div id="confirm-dialog" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+        <div class="modal-content" style="max-width:400px;">
+            <div class="modal-header">
+                <h2 class="modal-title" id="confirm-dialog-title">Confirmação</h2>
+            </div>
+            <div class="modal-body">
+                <p id="confirm-dialog-message"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="confirm-cancel-btn">Cancelar</button>
+                <button type="button" class="btn btn-danger"    id="confirm-ok-btn">Confirmar</button>
             </div>
         </div>
     </div>
 
-    <!-- Modals -->
-    <!-- Liderança Modal -->
-    <div id="lideranca-modal" class="modal">
+    <!-- ── Liderança Modal ── -->
+    <div id="lideranca-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="lideranca-modal-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">Nova Liderança</h2>
+                <h2 class="modal-title" id="lideranca-modal-title">Nova Liderança</h2>
                 <p class="modal-description">Preencha os dados da liderança</p>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Nome Completo *</label>
-                    <input type="text" class="form-input" id="lideranca-nome" placeholder="Nome completo">
+                    <label class="form-label" for="lideranca-nome">Nome Completo *</label>
+                    <input type="text" class="form-input" id="lideranca-nome" placeholder="Nome completo" autocomplete="name">
+                    <span class="form-error" id="err-lideranca-nome">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Endereço Completo</label>
-                    <input type="text" class="form-input" id="lideranca-endereco" placeholder="Endereço">
+                    <label class="form-label" for="lideranca-endereco">Endereço Completo</label>
+                    <input type="text" class="form-input" id="lideranca-endereco" placeholder="Endereço" autocomplete="street-address">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Município *</label>
-                    <input type="text" class="form-input" id="lideranca-municipio" placeholder="Município">
+                    <label class="form-label" for="lideranca-municipio">Município *</label>
+                    <input type="text" class="form-input" id="lideranca-municipio" placeholder="Município" autocomplete="address-level2">
+                    <span class="form-error" id="err-lideranca-municipio">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">WhatsApp</label>
-                    <input type="text" class="form-input" id="lideranca-whatsapp" placeholder="(XX) XXXXX-XXXX">
+                    <label class="form-label" for="lideranca-whatsapp">WhatsApp</label>
+                    <input type="tel" class="form-input" id="lideranca-whatsapp" placeholder="(XX) XXXXX-XXXX" autocomplete="tel">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Nível de Liderança</label>
+                    <label class="form-label" for="lideranca-nivel">Nível de Liderança</label>
                     <select class="form-select" id="lideranca-nivel">
                         <option value="ALTA">Alta</option>
                         <option value="MÉDIA">Média</option>
@@ -940,71 +1028,77 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Responsável *</label>
+                    <label class="form-label" for="lideranca-responsavel">Responsável *</label>
                     <input type="text" class="form-input" id="lideranca-responsavel" placeholder="Nome do responsável">
+                    <span class="form-error" id="err-lideranca-responsavel">Campo obrigatório</span>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal('lideranca-modal')">Cancelar</button>
-                <button class="btn btn-primary" onclick="addLideranca()">Cadastrar</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('lideranca-modal')">Cancelar</button>
+                <button type="button" class="btn btn-primary"   id="lideranca-save-btn" onclick="saveLideranca()">Cadastrar</button>
             </div>
         </div>
     </div>
 
-    <!-- Veículo Modal -->
-    <div id="veiculo-modal" class="modal">
+    <!-- ── Veículo Modal ── -->
+    <div id="veiculo-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="veiculo-modal-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">Novo Veículo</h2>
+                <h2 class="modal-title" id="veiculo-modal-title">Novo Veículo</h2>
                 <p class="modal-description">Preencha os dados do veículo</p>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Placa *</label>
+                    <label class="form-label" for="veiculo-placa">Placa *</label>
                     <input type="text" class="form-input" id="veiculo-placa" placeholder="ABC-1234">
+                    <span class="form-error" id="err-veiculo-placa">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Modelo *</label>
+                    <label class="form-label" for="veiculo-modelo">Modelo *</label>
                     <input type="text" class="form-input" id="veiculo-modelo" placeholder="Ex: Fiat Uno">
+                    <span class="form-error" id="err-veiculo-modelo">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Cor</label>
+                    <label class="form-label" for="veiculo-cor">Cor</label>
                     <input type="text" class="form-input" id="veiculo-cor" placeholder="Ex: Branco">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Motorista *</label>
+                    <label class="form-label" for="veiculo-motorista">Motorista *</label>
                     <input type="text" class="form-input" id="veiculo-motorista" placeholder="Nome do motorista">
+                    <span class="form-error" id="err-veiculo-motorista">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Município *</label>
+                    <label class="form-label" for="veiculo-municipio">Município *</label>
                     <input type="text" class="form-input" id="veiculo-municipio" placeholder="Município">
+                    <span class="form-error" id="err-veiculo-municipio">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Abastecimento Semanal (R$)</label>
-                    <input type="number" class="form-input" id="veiculo-abastecimento" placeholder="0.00" step="0.01">
+                    <label class="form-label" for="veiculo-abastecimento">Abastecimento Semanal (R$)</label>
+                    <input type="number" class="form-input" id="veiculo-abastecimento" placeholder="0.00" step="0.01" min="0">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Responsável *</label>
+                    <label class="form-label" for="veiculo-responsavel">Responsável *</label>
                     <input type="text" class="form-input" id="veiculo-responsavel" placeholder="Nome do responsável">
+                    <span class="form-error" id="err-veiculo-responsavel">Campo obrigatório</span>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal('veiculo-modal')">Cancelar</button>
-                <button class="btn btn-primary" onclick="addVeiculo()">Cadastrar</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('veiculo-modal')">Cancelar</button>
+                <button type="button" class="btn btn-primary"   id="veiculo-save-btn" onclick="saveVeiculo()">Cadastrar</button>
             </div>
         </div>
     </div>
 
-    <!-- Logística Modal -->
-    <div id="logistica-modal" class="modal">
+    <!-- ── Logística Modal ── -->
+    <div id="logistica-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="logistica-modal-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">Novo Item de Logística</h2>
+                <h2 class="modal-title" id="logistica-modal-title">Novo Item de Logística</h2>
                 <p class="modal-description">Preencha os dados do item</p>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Tipo de Item *</label>
+                    <label class="form-label" for="logistica-tipo">Tipo de Item *</label>
                     <select class="form-select" id="logistica-tipo">
                         <option value="">Selecione um tipo</option>
                         <option value="Santinho">Santinho</option>
@@ -1019,559 +1113,1039 @@
                         <option value="Combustível">Combustível</option>
                         <option value="Outros">Outros</option>
                     </select>
+                    <span class="form-error" id="err-logistica-tipo">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Quantidade</label>
-                    <input type="number" class="form-input" id="logistica-quantidade" placeholder="0">
+                    <label class="form-label" for="logistica-quantidade">Quantidade</label>
+                    <input type="number" class="form-input" id="logistica-quantidade" placeholder="0" min="0">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Descrição</label>
+                    <label class="form-label" for="logistica-descricao">Descrição</label>
                     <input type="text" class="form-input" id="logistica-descricao" placeholder="Descrição adicional">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Responsável *</label>
+                    <label class="form-label" for="logistica-responsavel">Responsável *</label>
                     <input type="text" class="form-input" id="logistica-responsavel" placeholder="Nome do responsável">
+                    <span class="form-error" id="err-logistica-responsavel">Campo obrigatório</span>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal('logistica-modal')">Cancelar</button>
-                <button class="btn btn-primary" onclick="addLogistica()">Cadastrar</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('logistica-modal')">Cancelar</button>
+                <button type="button" class="btn btn-primary"   id="logistica-save-btn" onclick="saveLogistica()">Cadastrar</button>
             </div>
         </div>
     </div>
 
-    <!-- Voluntário Modal -->
-    <div id="voluntario-modal" class="modal">
+    <!-- ── Voluntário Modal ── -->
+    <div id="voluntario-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="voluntario-modal-title">
         <div class="modal-content">
             <div class="modal-header">
-                <h2 class="modal-title">Novo Voluntário</h2>
+                <h2 class="modal-title" id="voluntario-modal-title">Novo Voluntário</h2>
                 <p class="modal-description">Preencha os dados do voluntário</p>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Nome *</label>
-                    <input type="text" class="form-input" id="voluntario-nome" placeholder="Nome completo">
+                    <label class="form-label" for="voluntario-nome">Nome *</label>
+                    <input type="text" class="form-input" id="voluntario-nome" placeholder="Nome completo" autocomplete="name">
+                    <span class="form-error" id="err-voluntario-nome">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Email</label>
-                    <input type="email" class="form-input" id="voluntario-email" placeholder="email@example.com">
+                    <label class="form-label" for="voluntario-email">Email</label>
+                    <input type="email" class="form-input" id="voluntario-email" placeholder="email@example.com" autocomplete="email">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">WhatsApp</label>
-                    <input type="text" class="form-input" id="voluntario-whatsapp" placeholder="(XX) XXXXX-XXXX">
+                    <label class="form-label" for="voluntario-whatsapp">WhatsApp</label>
+                    <input type="tel" class="form-input" id="voluntario-whatsapp" placeholder="(XX) XXXXX-XXXX" autocomplete="tel">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Endereço</label>
-                    <input type="text" class="form-input" id="voluntario-endereco" placeholder="Endereço completo">
+                    <label class="form-label" for="voluntario-endereco">Endereço</label>
+                    <input type="text" class="form-input" id="voluntario-endereco" placeholder="Endereço completo" autocomplete="street-address">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Município *</label>
-                    <input type="text" class="form-input" id="voluntario-municipio" placeholder="Município">
+                    <label class="form-label" for="voluntario-municipio">Município *</label>
+                    <input type="text" class="form-input" id="voluntario-municipio" placeholder="Município" autocomplete="address-level2">
+                    <span class="form-error" id="err-voluntario-municipio">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Função *</label>
+                    <label class="form-label" for="voluntario-funcao">Função *</label>
                     <input type="text" class="form-input" id="voluntario-funcao" placeholder="Ex: Coordenador, Mobilizador">
+                    <span class="form-error" id="err-voluntario-funcao">Campo obrigatório</span>
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Atividades Realizadas</label>
+                    <label class="form-label" for="voluntario-atividades">Atividades Realizadas</label>
                     <input type="text" class="form-input" id="voluntario-atividades" placeholder="Descreva as atividades">
                 </div>
                 <div class="form-group">
-                    <label class="form-label">Responsável *</label>
+                    <label class="form-label" for="voluntario-responsavel">Responsável *</label>
                     <input type="text" class="form-input" id="voluntario-responsavel" placeholder="Nome do responsável">
+                    <span class="form-error" id="err-voluntario-responsavel">Campo obrigatório</span>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" onclick="closeModal('voluntario-modal')">Cancelar</button>
-                <button class="btn btn-primary" onclick="addVoluntario()">Cadastrar</button>
+                <button type="button" class="btn btn-secondary" onclick="closeModal('voluntario-modal')">Cancelar</button>
+                <button type="button" class="btn btn-primary"   id="voluntario-save-btn" onclick="saveVoluntario()">Cadastrar</button>
             </div>
         </div>
     </div>
 
     <script>
-        // Data Storage
-        let data = {
-            liderancas: [],
-            veiculos: [],
-            logistica: [],
-            voluntarios: []
+    // ═══════════════════════════════════════════════
+    //  UTILITIES
+    // ═══════════════════════════════════════════════
+
+    function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function nivelBadgeClass(nivel) {
+        const map = { 'ALTA': 'alta', 'MÉDIA': 'media', 'BAIXA': 'baixa' };
+        return map[nivel] || nivel.toLowerCase();
+    }
+
+    function formatWaLink(phone) {
+        if (!phone) return null;
+        const digits = phone.replace(/\D/g, '');
+        if (!digits) return null;
+        return 'https://wa.me/55' + digits;
+    }
+
+    // ═══════════════════════════════════════════════
+    //  TOAST NOTIFICATIONS
+    // ═══════════════════════════════════════════════
+
+    function showToast(message, type) {
+        type = type || 'info';
+        const icons = { success: '✅', error: '❌', info: 'ℹ️' };
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast ' + type;
+        toast.innerHTML = '<span aria-hidden="true">' + icons[type] + '</span><span>' + escapeHtml(message) + '</span>';
+        container.appendChild(toast);
+
+        setTimeout(function() {
+            toast.classList.add('hide');
+            setTimeout(function() {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 300);
+        }, 3000);
+    }
+
+    // ═══════════════════════════════════════════════
+    //  CONFIRM DIALOG
+    // ═══════════════════════════════════════════════
+
+    function showConfirm(message, onConfirm) {
+        document.getElementById('confirm-dialog-message').textContent = message;
+        var dialog = document.getElementById('confirm-dialog');
+        dialog.classList.add('show');
+
+        var okBtn     = document.getElementById('confirm-ok-btn');
+        var cancelBtn = document.getElementById('confirm-cancel-btn');
+
+        function cleanup() {
+            dialog.classList.remove('show');
+            okBtn.onclick = null;
+            cancelBtn.onclick = null;
+        }
+
+        okBtn.onclick = function() { cleanup(); onConfirm(); };
+        cancelBtn.onclick = function() { cleanup(); };
+    }
+
+    // ═══════════════════════════════════════════════
+    //  DATA STORAGE
+    // ═══════════════════════════════════════════════
+
+    var defaultData = function() {
+        return { liderancas: [], veiculos: [], logistica: [], voluntarios: [] };
+    };
+
+    var data = defaultData();
+    var currentPage = 'dashboard';
+
+    function loadData() {
+        var saved = localStorage.getItem('campanha-data');
+        if (saved) {
+            try {
+                data = JSON.parse(saved);
+                // Ensure all arrays exist
+                if (!Array.isArray(data.liderancas)) data.liderancas = [];
+                if (!Array.isArray(data.veiculos))   data.veiculos   = [];
+                if (!Array.isArray(data.logistica))  data.logistica  = [];
+                if (!Array.isArray(data.voluntarios))data.voluntarios= [];
+                // Ensure each lideranca has liderados array
+                data.liderancas.forEach(function(l) {
+                    if (!Array.isArray(l.liderados)) l.liderados = [];
+                });
+            } catch (e) {
+                console.error('Erro ao carregar dados salvos, redefinindo:', e);
+                data = defaultData();
+                localStorage.removeItem('campanha-data');
+            }
+        }
+    }
+
+    function saveData() {
+        localStorage.setItem('campanha-data', JSON.stringify(data));
+        updateDashboard();
+        renderCurrentPage();
+    }
+
+    function renderCurrentPage() {
+        switch (currentPage) {
+            case 'liderancas':  renderLiderancas();  break;
+            case 'veiculos':    renderVeiculos();     break;
+            case 'logistica':   renderLogistica();    break;
+            case 'voluntarios': renderVoluntarios();  break;
+            case 'raio-x':      renderRaioX();        break;
+        }
+    }
+
+    function renderAllPages() {
+        renderLiderancas();
+        renderVeiculos();
+        renderLogistica();
+        renderVoluntarios();
+        renderRaioX();
+    }
+
+    // ═══════════════════════════════════════════════
+    //  FORM VALIDATION HELPERS
+    // ═══════════════════════════════════════════════
+
+    function validateRequired(inputId, errorId) {
+        var el  = document.getElementById(inputId);
+        var err = document.getElementById(errorId);
+        var val = el ? el.value.trim() : '';
+        if (!val) {
+            if (el)  el.classList.add('error');
+            if (err) err.classList.add('show');
+            return false;
+        }
+        if (el)  el.classList.remove('error');
+        if (err) err.classList.remove('show');
+        return true;
+    }
+
+    function clearFieldError(inputId, errorId) {
+        var el  = document.getElementById(inputId);
+        var err = document.getElementById(errorId);
+        if (el)  el.classList.remove('error');
+        if (err) err.classList.remove('show');
+    }
+
+    // ═══════════════════════════════════════════════
+    //  MODAL FUNCTIONS
+    // ═══════════════════════════════════════════════
+
+    var currentEditId = {
+        lideranca:  null,
+        veiculo:    null,
+        logistica:  null,
+        voluntario: null
+    };
+
+    function openModal(modalId) {
+        document.getElementById(modalId).classList.add('show');
+    }
+
+    function openNewModal(modalId) {
+        // Determine entity from modalId
+        var entity = modalId.replace('-modal', '');
+        currentEditId[entity] = null;
+
+        // Reset title
+        var titles = {
+            lideranca:  'Nova Liderança',
+            veiculo:    'Novo Veículo',
+            logistica:  'Novo Item de Logística',
+            voluntario: 'Novo Voluntário'
+        };
+        var saveBtns = {
+            lideranca:  'Cadastrar',
+            veiculo:    'Cadastrar',
+            logistica:  'Cadastrar',
+            voluntario: 'Cadastrar'
         };
 
-        // Load data from localStorage
-        function loadData() {
-            const saved = localStorage.getItem('campanha-data');
-            if (saved) {
-                data = JSON.parse(saved);
+        var titleEl = document.getElementById(modalId + '-title');
+        var saveBtn = document.getElementById(entity + '-save-btn');
+        if (titleEl) titleEl.textContent = titles[entity] || 'Novo Registro';
+        if (saveBtn) saveBtn.textContent = saveBtns[entity] || 'Cadastrar';
+
+        clearModalInputs(modalId);
+        openModal(modalId);
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).classList.remove('show');
+        clearModalInputs(modalId);
+        // Also reset edit IDs
+        var entity = modalId.replace('-modal', '');
+        if (currentEditId.hasOwnProperty(entity)) {
+            currentEditId[entity] = null;
+        }
+        // Clear all form errors in this modal
+        var modal = document.getElementById(modalId);
+        if (modal) {
+            modal.querySelectorAll('.form-error.show').forEach(function(e) { e.classList.remove('show'); });
+            modal.querySelectorAll('.form-input.error, .form-select.error').forEach(function(e) { e.classList.remove('error'); });
+        }
+    }
+
+    function clearModalInputs(modalId) {
+        var modal = document.getElementById(modalId);
+        if (!modal) return;
+        modal.querySelectorAll('input').forEach(function(input) { input.value = ''; });
+        modal.querySelectorAll('textarea').forEach(function(ta) { ta.value = ''; });
+        modal.querySelectorAll('select').forEach(function(sel) { sel.selectedIndex = 0; });
+    }
+
+    // ═══════════════════════════════════════════════
+    //  PAGE SWITCHING
+    // ═══════════════════════════════════════════════
+
+    function switchPage(pageName, event) {
+        event.preventDefault();
+        currentPage = pageName;
+
+        document.querySelectorAll('.page').forEach(function(p) { p.classList.add('hidden'); });
+        document.getElementById(pageName + '-page').classList.remove('hidden');
+
+        document.querySelectorAll('.nav-item').forEach(function(item) { item.classList.remove('active'); });
+        event.target.closest('.nav-item').classList.add('active');
+
+        renderCurrentPage();
+
+        // Close mobile sidebar after navigation
+        closeMobileSidebar();
+    }
+
+    // ═══════════════════════════════════════════════
+    //  SIDEBAR TOGGLE
+    // ═══════════════════════════════════════════════
+
+    function toggleSidebar() {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+    }
+
+    function toggleMobileSidebar() {
+        var sidebar  = document.getElementById('sidebar');
+        var overlay  = document.getElementById('sidebar-overlay');
+        var hamburger = document.getElementById('hamburger-btn');
+        var isOpen   = sidebar.classList.toggle('mobile-open');
+        overlay.classList.toggle('show', isOpen);
+        hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    }
+
+    function closeMobileSidebar() {
+        var sidebar  = document.getElementById('sidebar');
+        var overlay  = document.getElementById('sidebar-overlay');
+        var hamburger = document.getElementById('hamburger-btn');
+        sidebar.classList.remove('mobile-open');
+        overlay.classList.remove('show');
+        hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    // Close modal when clicking backdrop
+    window.addEventListener('click', function(event) {
+        if (event.target.classList.contains('modal') && event.target.id !== 'confirm-dialog') {
+            event.target.classList.remove('show');
+            clearModalInputs(event.target.id);
+            var entity = event.target.id.replace('-modal', '');
+            if (currentEditId.hasOwnProperty(entity)) currentEditId[entity] = null;
+        }
+    });
+
+    // ═══════════════════════════════════════════════
+    //  LIDERANÇA CRUD
+    // ═══════════════════════════════════════════════
+
+    function saveLideranca() {
+        var okNome       = validateRequired('lideranca-nome',       'err-lideranca-nome');
+        var okMunicipio  = validateRequired('lideranca-municipio',  'err-lideranca-municipio');
+        var okResponsavel= validateRequired('lideranca-responsavel','err-lideranca-responsavel');
+        if (!okNome || !okMunicipio || !okResponsavel) return;
+
+        var nome       = document.getElementById('lideranca-nome').value.trim();
+        var endereco   = document.getElementById('lideranca-endereco').value.trim();
+        var municipio  = document.getElementById('lideranca-municipio').value.trim();
+        var whatsapp   = document.getElementById('lideranca-whatsapp').value.trim();
+        var nivel      = document.getElementById('lideranca-nivel').value;
+        var responsavel= document.getElementById('lideranca-responsavel').value.trim();
+
+        if (currentEditId.lideranca !== null) {
+            var idx = data.liderancas.findIndex(function(l) { return l.id === currentEditId.lideranca; });
+            if (idx !== -1) {
+                data.liderancas[idx].nome        = nome;
+                data.liderancas[idx].endereco    = endereco;
+                data.liderancas[idx].municipio   = municipio;
+                data.liderancas[idx].whatsapp    = whatsapp;
+                data.liderancas[idx].nivelLideranca = nivel;
+                data.liderancas[idx].responsavel = responsavel;
             }
-        }
-
-        // Save data to localStorage
-        function saveData() {
-            localStorage.setItem('campanha-data', JSON.stringify(data));
-            updateDashboard();
-            renderAllPages();
-        }
-
-        // Modal functions
-        function openModal(modalId) {
-            document.getElementById(modalId).classList.add('show');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.remove('show');
-            clearModalInputs(modalId);
-        }
-
-        function clearModalInputs(modalId) {
-            const modal = document.getElementById(modalId);
-            const inputs = modal.querySelectorAll('input, select, textarea');
-            inputs.forEach(input => input.value = '');
-        }
-
-        // Page switching
-        function switchPage(pageName, event) {
-            event.preventDefault();
-            
-            // Hide all pages
-            document.querySelectorAll('.page').forEach(page => {
-                page.classList.add('hidden');
-            });
-
-            // Show selected page
-            document.getElementById(pageName + '-page').classList.remove('hidden');
-
-            // Update active nav item
-            document.querySelectorAll('.nav-item').forEach(item => {
-                item.classList.remove('active');
-            });
-            event.target.closest('.nav-item').classList.add('active');
-        }
-
-        // Toggle sidebar
-        function toggleSidebar() {
-            document.getElementById('sidebar').classList.toggle('collapsed');
-        }
-
-        // Add Liderança
-        function addLideranca() {
-            const nome = document.getElementById('lideranca-nome').value;
-            const endereco = document.getElementById('lideranca-endereco').value;
-            const municipio = document.getElementById('lideranca-municipio').value;
-            const whatsapp = document.getElementById('lideranca-whatsapp').value;
-            const nivel = document.getElementById('lideranca-nivel').value;
-            const responsavel = document.getElementById('lideranca-responsavel').value;
-
-            if (!nome || !municipio || !responsavel) {
-                alert('Preencha os campos obrigatórios');
-                return;
-            }
-
-            data.liderancas.push({
-                id: Date.now(),
-                nome,
-                endereco,
-                municipio,
-                whatsapp,
-                nivelLideranca: nivel,
-                responsavel,
-                liderados: []
-            });
-
             saveData();
             closeModal('lideranca-modal');
-            alert('Liderança cadastrada com sucesso!');
-        }
-
-        // Add Veículo
-        function addVeiculo() {
-            const placa = document.getElementById('veiculo-placa').value;
-            const modelo = document.getElementById('veiculo-modelo').value;
-            const cor = document.getElementById('veiculo-cor').value;
-            const motorista = document.getElementById('veiculo-motorista').value;
-            const municipio = document.getElementById('veiculo-municipio').value;
-            const abastecimento = parseFloat(document.getElementById('veiculo-abastecimento').value) || 0;
-            const responsavel = document.getElementById('veiculo-responsavel').value;
-
-            if (!placa || !modelo || !motorista || !municipio || !responsavel) {
-                alert('Preencha os campos obrigatórios');
-                return;
-            }
-
-            data.veiculos.push({
+            showToast('Liderança atualizada com sucesso!', 'success');
+        } else {
+            data.liderancas.push({
                 id: Date.now(),
-                placa: placa.toUpperCase(),
-                modelo,
-                cor,
-                motorista,
-                municipio,
-                abastecimentoSemanal: abastecimento,
-                responsavel
+                nome: nome,
+                endereco: endereco,
+                municipio: municipio,
+                whatsapp: whatsapp,
+                nivelLideranca: nivel,
+                responsavel: responsavel,
+                liderados: []
             });
+            saveData();
+            closeModal('lideranca-modal');
+            showToast('Liderança cadastrada com sucesso!', 'success');
+        }
+    }
 
+    function editLideranca(id) {
+        id = Number(id);
+        var l = data.liderancas.find(function(x) { return x.id === id; });
+        if (!l) return;
+
+        currentEditId.lideranca = id;
+        document.getElementById('lideranca-modal-title').textContent = 'Editar Liderança';
+        document.getElementById('lideranca-save-btn').textContent    = 'Salvar';
+
+        document.getElementById('lideranca-nome').value       = l.nome;
+        document.getElementById('lideranca-endereco').value   = l.endereco || '';
+        document.getElementById('lideranca-municipio').value  = l.municipio;
+        document.getElementById('lideranca-whatsapp').value   = l.whatsapp || '';
+        document.getElementById('lideranca-nivel').value      = l.nivelLideranca;
+        document.getElementById('lideranca-responsavel').value= l.responsavel;
+
+        openModal('lideranca-modal');
+    }
+
+    function deleteLideranca(id) {
+        id = Number(id);
+        showConfirm('Tem certeza que deseja remover esta liderança?', function() {
+            data.liderancas = data.liderancas.filter(function(l) { return l.id !== id; });
+            saveData();
+            showToast('Liderança removida.', 'info');
+        });
+    }
+
+    // ── Liderados ──
+
+    function addLiderado(liderancaId) {
+        liderancaId = Number(liderancaId);
+        var input = document.getElementById('liderado-input-' + liderancaId);
+        if (!input) return;
+        var nome = input.value.trim();
+        if (!nome) { showToast('Digite o nome do liderado.', 'error'); return; }
+
+        var l = data.liderancas.find(function(x) { return x.id === liderancaId; });
+        if (l) {
+            if (!Array.isArray(l.liderados)) l.liderados = [];
+            l.liderados.push(nome);
+            input.value = '';
+            saveData();
+        }
+    }
+
+    function removeLiderado(liderancaId, index) {
+        liderancaId = Number(liderancaId);
+        index = Number(index);
+        var l = data.liderancas.find(function(x) { return x.id === liderancaId; });
+        if (l && Array.isArray(l.liderados)) {
+            l.liderados.splice(index, 1);
+            saveData();
+        }
+    }
+
+    // ═══════════════════════════════════════════════
+    //  VEÍCULO CRUD
+    // ═══════════════════════════════════════════════
+
+    function saveVeiculo() {
+        var okPlaca      = validateRequired('veiculo-placa',      'err-veiculo-placa');
+        var okModelo     = validateRequired('veiculo-modelo',     'err-veiculo-modelo');
+        var okMotorista  = validateRequired('veiculo-motorista',  'err-veiculo-motorista');
+        var okMunicipio  = validateRequired('veiculo-municipio',  'err-veiculo-municipio');
+        var okResponsavel= validateRequired('veiculo-responsavel','err-veiculo-responsavel');
+        if (!okPlaca || !okModelo || !okMotorista || !okMunicipio || !okResponsavel) return;
+
+        var placa       = document.getElementById('veiculo-placa').value.trim().toUpperCase();
+        var modelo      = document.getElementById('veiculo-modelo').value.trim();
+        var cor         = document.getElementById('veiculo-cor').value.trim();
+        var motorista   = document.getElementById('veiculo-motorista').value.trim();
+        var municipio   = document.getElementById('veiculo-municipio').value.trim();
+        var abastecimento = parseFloat(document.getElementById('veiculo-abastecimento').value) || 0;
+        var responsavel = document.getElementById('veiculo-responsavel').value.trim();
+
+        if (currentEditId.veiculo !== null) {
+            var idx = data.veiculos.findIndex(function(v) { return v.id === currentEditId.veiculo; });
+            if (idx !== -1) {
+                data.veiculos[idx].placa               = placa;
+                data.veiculos[idx].modelo              = modelo;
+                data.veiculos[idx].cor                 = cor;
+                data.veiculos[idx].motorista           = motorista;
+                data.veiculos[idx].municipio           = municipio;
+                data.veiculos[idx].abastecimentoSemanal= abastecimento;
+                data.veiculos[idx].responsavel         = responsavel;
+            }
             saveData();
             closeModal('veiculo-modal');
-            alert('Veículo cadastrado com sucesso!');
-        }
-
-        // Add Logística
-        function addLogistica() {
-            const tipo = document.getElementById('logistica-tipo').value;
-            const quantidade = parseInt(document.getElementById('logistica-quantidade').value) || 0;
-            const descricao = document.getElementById('logistica-descricao').value;
-            const responsavel = document.getElementById('logistica-responsavel').value;
-
-            if (!tipo || !responsavel) {
-                alert('Preencha os campos obrigatórios');
-                return;
-            }
-
-            data.logistica.push({
+            showToast('Veículo atualizado com sucesso!', 'success');
+        } else {
+            data.veiculos.push({
                 id: Date.now(),
-                tipo,
-                quantidade,
-                descricao,
-                responsavel
+                placa: placa,
+                modelo: modelo,
+                cor: cor,
+                motorista: motorista,
+                municipio: municipio,
+                abastecimentoSemanal: abastecimento,
+                responsavel: responsavel
             });
+            saveData();
+            closeModal('veiculo-modal');
+            showToast('Veículo cadastrado com sucesso!', 'success');
+        }
+    }
 
+    function editVeiculo(id) {
+        id = Number(id);
+        var v = data.veiculos.find(function(x) { return x.id === id; });
+        if (!v) return;
+
+        currentEditId.veiculo = id;
+        document.getElementById('veiculo-modal-title').textContent = 'Editar Veículo';
+        document.getElementById('veiculo-save-btn').textContent    = 'Salvar';
+
+        document.getElementById('veiculo-placa').value        = v.placa;
+        document.getElementById('veiculo-modelo').value       = v.modelo;
+        document.getElementById('veiculo-cor').value          = v.cor || '';
+        document.getElementById('veiculo-motorista').value    = v.motorista;
+        document.getElementById('veiculo-municipio').value    = v.municipio;
+        document.getElementById('veiculo-abastecimento').value= v.abastecimentoSemanal || 0;
+        document.getElementById('veiculo-responsavel').value  = v.responsavel;
+
+        openModal('veiculo-modal');
+    }
+
+    function deleteVeiculo(id) {
+        id = Number(id);
+        showConfirm('Tem certeza que deseja remover este veículo?', function() {
+            data.veiculos = data.veiculos.filter(function(v) { return v.id !== id; });
+            saveData();
+            showToast('Veículo removido.', 'info');
+        });
+    }
+
+    // ═══════════════════════════════════════════════
+    //  LOGÍSTICA CRUD
+    // ═══════════════════════════════════════════════
+
+    function saveLogistica() {
+        var okTipo       = validateRequired('logistica-tipo',       'err-logistica-tipo');
+        var okResponsavel= validateRequired('logistica-responsavel','err-logistica-responsavel');
+        if (!okTipo || !okResponsavel) return;
+
+        var tipo       = document.getElementById('logistica-tipo').value;
+        var quantidade = parseInt(document.getElementById('logistica-quantidade').value) || 0;
+        var descricao  = document.getElementById('logistica-descricao').value.trim();
+        var responsavel= document.getElementById('logistica-responsavel').value.trim();
+
+        if (currentEditId.logistica !== null) {
+            var idx = data.logistica.findIndex(function(l) { return l.id === currentEditId.logistica; });
+            if (idx !== -1) {
+                data.logistica[idx].tipo       = tipo;
+                data.logistica[idx].quantidade = quantidade;
+                data.logistica[idx].descricao  = descricao;
+                data.logistica[idx].responsavel= responsavel;
+            }
             saveData();
             closeModal('logistica-modal');
-            alert('Item cadastrado com sucesso!');
-        }
-
-        // Add Voluntário
-        function addVoluntario() {
-            const nome = document.getElementById('voluntario-nome').value;
-            const email = document.getElementById('voluntario-email').value;
-            const whatsapp = document.getElementById('voluntario-whatsapp').value;
-            const endereco = document.getElementById('voluntario-endereco').value;
-            const municipio = document.getElementById('voluntario-municipio').value;
-            const funcao = document.getElementById('voluntario-funcao').value;
-            const atividades = document.getElementById('voluntario-atividades').value;
-            const responsavel = document.getElementById('voluntario-responsavel').value;
-
-            if (!nome || !municipio || !funcao || !responsavel) {
-                alert('Preencha os campos obrigatórios');
-                return;
-            }
-
-            data.voluntarios.push({
+            showToast('Item atualizado com sucesso!', 'success');
+        } else {
+            data.logistica.push({
                 id: Date.now(),
-                nome,
-                email,
-                whatsapp,
-                endereco,
-                municipio,
-                funcao,
-                atividades,
-                responsavel
+                tipo: tipo,
+                quantidade: quantidade,
+                descricao: descricao,
+                responsavel: responsavel
             });
+            saveData();
+            closeModal('logistica-modal');
+            showToast('Item cadastrado com sucesso!', 'success');
+        }
+    }
 
+    function editLogistica(id) {
+        id = Number(id);
+        var item = data.logistica.find(function(x) { return x.id === id; });
+        if (!item) return;
+
+        currentEditId.logistica = id;
+        document.getElementById('logistica-modal-title').textContent = 'Editar Item de Logística';
+        document.getElementById('logistica-save-btn').textContent    = 'Salvar';
+
+        document.getElementById('logistica-tipo').value       = item.tipo;
+        document.getElementById('logistica-quantidade').value = item.quantidade || 0;
+        document.getElementById('logistica-descricao').value  = item.descricao || '';
+        document.getElementById('logistica-responsavel').value= item.responsavel;
+
+        openModal('logistica-modal');
+    }
+
+    function deleteLogistica(id) {
+        id = Number(id);
+        showConfirm('Tem certeza que deseja remover este item?', function() {
+            data.logistica = data.logistica.filter(function(l) { return l.id !== id; });
+            saveData();
+            showToast('Item removido.', 'info');
+        });
+    }
+
+    // ═══════════════════════════════════════════════
+    //  VOLUNTÁRIO CRUD
+    // ═══════════════════════════════════════════════
+
+    function saveVoluntario() {
+        var okNome       = validateRequired('voluntario-nome',       'err-voluntario-nome');
+        var okMunicipio  = validateRequired('voluntario-municipio',  'err-voluntario-municipio');
+        var okFuncao     = validateRequired('voluntario-funcao',     'err-voluntario-funcao');
+        var okResponsavel= validateRequired('voluntario-responsavel','err-voluntario-responsavel');
+        if (!okNome || !okMunicipio || !okFuncao || !okResponsavel) return;
+
+        var nome       = document.getElementById('voluntario-nome').value.trim();
+        var email      = document.getElementById('voluntario-email').value.trim();
+        var whatsapp   = document.getElementById('voluntario-whatsapp').value.trim();
+        var endereco   = document.getElementById('voluntario-endereco').value.trim();
+        var municipio  = document.getElementById('voluntario-municipio').value.trim();
+        var funcao     = document.getElementById('voluntario-funcao').value.trim();
+        var atividades = document.getElementById('voluntario-atividades').value.trim();
+        var responsavel= document.getElementById('voluntario-responsavel').value.trim();
+
+        if (currentEditId.voluntario !== null) {
+            var idx = data.voluntarios.findIndex(function(v) { return v.id === currentEditId.voluntario; });
+            if (idx !== -1) {
+                data.voluntarios[idx].nome       = nome;
+                data.voluntarios[idx].email      = email;
+                data.voluntarios[idx].whatsapp   = whatsapp;
+                data.voluntarios[idx].endereco   = endereco;
+                data.voluntarios[idx].municipio  = municipio;
+                data.voluntarios[idx].funcao     = funcao;
+                data.voluntarios[idx].atividades = atividades;
+                data.voluntarios[idx].responsavel= responsavel;
+            }
             saveData();
             closeModal('voluntario-modal');
-            alert('Voluntário cadastrado com sucesso!');
-        }
-
-        // Delete functions
-        function deleteLideranca(id) {
-            if (confirm('Tem certeza que deseja remover esta liderança?')) {
-                data.liderancas = data.liderancas.filter(l => l.id !== id);
-                saveData();
-            }
-        }
-
-        function deleteVeiculo(id) {
-            if (confirm('Tem certeza que deseja remover este veículo?')) {
-                data.veiculos = data.veiculos.filter(v => v.id !== id);
-                saveData();
-            }
-        }
-
-        function deleteLogistica(id) {
-            if (confirm('Tem certeza que deseja remover este item?')) {
-                data.logistica = data.logistica.filter(l => l.id !== id);
-                saveData();
-            }
-        }
-
-        function deleteVoluntario(id) {
-            if (confirm('Tem certeza que deseja remover este voluntário?')) {
-                data.voluntarios = data.voluntarios.filter(v => v.id !== id);
-                saveData();
-            }
-        }
-
-        // Update Dashboard
-        function updateDashboard() {
-            // Stats
-            document.getElementById('stat-liderancas').textContent = data.liderancas.length;
-            document.getElementById('stat-liderados').textContent = data.liderancas.reduce((sum, l) => sum + l.liderados.length, 0);
-            document.getElementById('stat-veiculos').textContent = data.veiculos.length;
-            document.getElementById('stat-logistica').textContent = data.logistica.length;
-            document.getElementById('stat-voluntarios').textContent = data.voluntarios.length;
-
-            // Níveis
-            const alta = data.liderancas.filter(l => l.nivelLideranca === 'ALTA').length;
-            const media = data.liderancas.filter(l => l.nivelLideranca === 'MÉDIA').length;
-            const baixa = data.liderancas.filter(l => l.nivelLideranca === 'BAIXA').length;
-            const total = data.liderancas.length;
-
-            document.getElementById('nivel-alta').textContent = alta;
-            document.getElementById('nivel-media').textContent = media;
-            document.getElementById('nivel-baixa').textContent = baixa;
-
-            document.getElementById('progress-alta').style.width = total > 0 ? (alta / total * 100) + '%' : '0%';
-            document.getElementById('progress-media').style.width = total > 0 ? (media / total * 100) + '%' : '0%';
-            document.getElementById('progress-baixa').style.width = total > 0 ? (baixa / total * 100) + '%' : '0%';
-
-            // Abastecimento
-            const totalAbastecimento = data.veiculos.reduce((sum, v) => sum + v.abastecimentoSemanal, 0);
-            document.getElementById('total-abastecimento').textContent = totalAbastecimento.toFixed(2);
-            document.getElementById('veiculos-ativos').textContent = data.veiculos.length;
-            document.getElementById('media-veiculo').textContent = data.veiculos.length > 0 ? (totalAbastecimento / data.veiculos.length).toFixed(2) : '0.00';
-
-            // Raio-X
-            document.getElementById('raio-liderancas').textContent = data.liderancas.length;
-            document.getElementById('raio-veiculos').textContent = data.veiculos.length;
-            document.getElementById('raio-logistica').textContent = data.logistica.length;
-            document.getElementById('raio-voluntarios').textContent = data.voluntarios.length;
-        }
-
-        // Render Lideranças
-        function renderLiderancas() {
-            const container = document.getElementById('liderancas-list');
-            if (data.liderancas.length === 0) {
-                container.innerHTML = '<div class="card text-center"><p class="text-muted">Nenhuma liderança cadastrada</p></div>';
-                return;
-            }
-
-            container.innerHTML = data.liderancas.map(lideranca => `
-                <div class="card">
-                    <div class="flex justify-between items-center mb-4">
-                        <div>
-                            <div class="flex items-center gap-2 mb-2">
-                                <h3 style="font-size: 18px; font-weight: bold;">${lideranca.nome}</h3>
-                                <span class="badge badge-${lideranca.nivelLideranca.toLowerCase()}">${lideranca.nivelLideranca}</span>
-                            </div>
-                            <p class="text-sm text-muted">${lideranca.municipio}</p>
-                        </div>
-                        <button class="btn btn-danger btn-small" onclick="deleteLideranca(${lideranca.id})">🗑️ Remover</button>
-                    </div>
-                    <div class="grid-cols-2">
-                        <div>
-                            <p class="text-sm text-muted">Endereço</p>
-                            <p class="text-sm font-bold">${lideranca.endereco || '-'}</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-muted">WhatsApp</p>
-                            <p class="text-sm font-bold">${lideranca.whatsapp || '-'}</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-muted">Responsável</p>
-                            <p class="text-sm font-bold">${lideranca.responsavel}</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-muted">Liderados</p>
-                            <p class="text-sm font-bold">${lideranca.liderados.length}</p>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Render Veículos
-        function renderVeiculos() {
-            const container = document.getElementById('veiculos-list');
-            if (data.veiculos.length === 0) {
-                container.innerHTML = '<div class="card text-center"><p class="text-muted">Nenhum veículo cadastrado</p></div>';
-                return;
-            }
-
-            container.innerHTML = data.veiculos.map(veiculo => `
-                <div class="card">
-                    <div class="flex justify-between items-center mb-4">
-                        <div>
-                            <div class="flex items-center gap-2 mb-2">
-                                <h3 style="font-size: 18px; font-weight: bold;">${veiculo.placa}</h3>
-                                <span class="badge" style="background-color: #dbeafe; color: #1e40af;">${veiculo.modelo}</span>
-                            </div>
-                            <p class="text-sm text-muted">${veiculo.municipio}</p>
-                        </div>
-                        <button class="btn btn-danger btn-small" onclick="deleteVeiculo(${veiculo.id})">🗑️ Remover</button>
-                    </div>
-                    <div class="grid-cols-2">
-                        <div>
-                            <p class="text-sm text-muted">Cor</p>
-                            <p class="text-sm font-bold">${veiculo.cor || '-'}</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-muted">Motorista</p>
-                            <p class="text-sm font-bold">${veiculo.motorista}</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-muted">Abastecimento Semanal</p>
-                            <p class="text-sm font-bold">R$ ${veiculo.abastecimentoSemanal.toFixed(2)}</p>
-                        </div>
-                        <div>
-                            <p class="text-sm text-muted">Responsável</p>
-                            <p class="text-sm font-bold">${veiculo.responsavel}</p>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // Render Logística
-        function renderLogistica() {
-            const container = document.getElementById('logistica-list');
-            if (data.logistica.length === 0) {
-                container.innerHTML = '<div class="card text-center"><p class="text-muted">Nenhum item de logística cadastrado</p></div>';
-                return;
-            }
-
-            const grouped = {};
-            data.logistica.forEach(item => {
-                if (!grouped[item.tipo]) grouped[item.tipo] = [];
-                grouped[item.tipo].push(item);
+            showToast('Voluntário atualizado com sucesso!', 'success');
+        } else {
+            data.voluntarios.push({
+                id: Date.now(),
+                nome: nome,
+                email: email,
+                whatsapp: whatsapp,
+                endereco: endereco,
+                municipio: municipio,
+                funcao: funcao,
+                atividades: atividades,
+                responsavel: responsavel
             });
+            saveData();
+            closeModal('voluntario-modal');
+            showToast('Voluntário cadastrado com sucesso!', 'success');
+        }
+    }
 
-            container.innerHTML = Object.entries(grouped).map(([tipo, items]) => `
-                <div class="mb-4">
-                    <h3 style="font-size: 16px; font-weight: bold; margin-bottom: 0.75rem;">
-                        <span style="display: inline-block; width: 8px; height: 8px; background-color: #1e3a8a; border-radius: 50%; margin-right: 0.5rem;"></span>
-                        ${tipo} (${items.length})
-                    </h3>
-                    <div class="space-y-2">
-                        ${items.map(item => `
-                            <div class="card p-4" style="background-color: #f9fafb;">
-                                <div class="flex justify-between items-center">
-                                    <div>
-                                        <p class="font-bold">Quantidade: ${item.quantidade}</p>
-                                        ${item.descricao ? `<p class="text-sm text-muted">${item.descricao}</p>` : ''}
-                                        <p class="text-sm text-muted">Responsável: ${item.responsavel}</p>
-                                    </div>
-                                    <button class="btn btn-danger btn-small" onclick="deleteLogistica(${item.id})">🗑️</button>
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
+    function editVoluntario(id) {
+        id = Number(id);
+        var v = data.voluntarios.find(function(x) { return x.id === id; });
+        if (!v) return;
+
+        currentEditId.voluntario = id;
+        document.getElementById('voluntario-modal-title').textContent = 'Editar Voluntário';
+        document.getElementById('voluntario-save-btn').textContent    = 'Salvar';
+
+        document.getElementById('voluntario-nome').value       = v.nome;
+        document.getElementById('voluntario-email').value      = v.email || '';
+        document.getElementById('voluntario-whatsapp').value   = v.whatsapp || '';
+        document.getElementById('voluntario-endereco').value   = v.endereco || '';
+        document.getElementById('voluntario-municipio').value  = v.municipio;
+        document.getElementById('voluntario-funcao').value     = v.funcao;
+        document.getElementById('voluntario-atividades').value = v.atividades || '';
+        document.getElementById('voluntario-responsavel').value= v.responsavel;
+
+        openModal('voluntario-modal');
+    }
+
+    function deleteVoluntario(id) {
+        id = Number(id);
+        showConfirm('Tem certeza que deseja remover este voluntário?', function() {
+            data.voluntarios = data.voluntarios.filter(function(v) { return v.id !== id; });
+            saveData();
+            showToast('Voluntário removido.', 'info');
+        });
+    }
+
+    // ═══════════════════════════════════════════════
+    //  EXPORT CSV
+    // ═══════════════════════════════════════════════
+
+    function exportCSV(entityName) {
+        var rows = [];
+        var items = data[entityName];
+
+        if (!items || items.length === 0) {
+            showToast('Nenhum dado para exportar.', 'info');
+            return;
         }
 
-        // Render Voluntários
-        function renderVoluntarios() {
-            const container = document.getElementById('voluntarios-list');
-            if (data.voluntarios.length === 0) {
-                container.innerHTML = '<div class="card text-center"><p class="text-muted">Nenhum voluntário cadastrado</p></div>';
-                return;
-            }
+        // Build header from first item keys (excluding liderados array for liderancas)
+        var keys = Object.keys(items[0]).filter(function(k) { return k !== 'liderados' && k !== 'id'; });
+        if (entityName === 'liderancas') keys.push('liderados');
 
-            const grouped = {};
-            data.voluntarios.forEach(vol => {
-                if (!grouped[vol.funcao]) grouped[vol.funcao] = [];
-                grouped[vol.funcao].push(vol);
+        rows.push(keys.map(function(k) { return '"' + k + '"'; }).join(','));
+
+        items.forEach(function(item) {
+            var row = keys.map(function(k) {
+                var v = item[k];
+                if (k === 'liderados') v = Array.isArray(v) ? v.join('; ') : '';
+                if (v === null || v === undefined) v = '';
+                return '"' + String(v).replace(/"/g, '""') + '"';
             });
+            rows.push(row.join(','));
+        });
 
-            container.innerHTML = Object.entries(grouped).map(([funcao, vols]) => `
-                <div class="mb-4">
-                    <h3 style="font-size: 16px; font-weight: bold; margin-bottom: 0.75rem;">
-                        <span style="display: inline-block; width: 8px; height: 8px; background-color: #1e3a8a; border-radius: 50%; margin-right: 0.5rem;"></span>
-                        ${funcao} (${vols.length})
-                    </h3>
-                    <div class="space-y-3">
-                        ${vols.map(vol => `
-                            <div class="card p-4" style="background-color: #f9fafb;">
-                                <div class="flex justify-between items-start mb-3">
-                                    <div>
-                                        <h4 class="font-bold">${vol.nome}</h4>
-                                        <p class="text-sm text-muted">${vol.municipio}</p>
-                                    </div>
-                                    <button class="btn btn-danger btn-small" onclick="deleteVoluntario(${vol.id})">🗑️</button>
-                                </div>
-                                <div class="grid-cols-2">
-                                    ${vol.email ? `<div><p class="text-sm text-muted">Email</p><p class="text-sm">${vol.email}</p></div>` : ''}
-                                    ${vol.whatsapp ? `<div><p class="text-sm text-muted">WhatsApp</p><p class="text-sm">${vol.whatsapp}</p></div>` : ''}
-                                    ${vol.endereco ? `<div><p class="text-sm text-muted">Endereço</p><p class="text-sm">${vol.endereco}</p></div>` : ''}
-                                    ${vol.atividades ? `<div><p class="text-sm text-muted">Atividades</p><p class="text-sm">${vol.atividades}</p></div>` : ''}
-                                </div>
-                            </div>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
+        var csv     = rows.join('\n');
+        var blob    = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+        var url     = URL.createObjectURL(blob);
+        var link    = document.createElement('a');
+        link.href   = url;
+        link.download = entityName + '.csv';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Arquivo exportado com sucesso!', 'success');
+    }
+
+    // ═══════════════════════════════════════════════
+    //  SEARCH / FILTER HELPER
+    // ═══════════════════════════════════════════════
+
+    function matchesSearch(item, query) {
+        if (!query) return true;
+        var q = query.toLowerCase();
+        return Object.values(item).some(function(val) {
+            if (Array.isArray(val)) return val.some(function(v) { return String(v).toLowerCase().includes(q); });
+            return String(val).toLowerCase().includes(q);
+        });
+    }
+
+    // ═══════════════════════════════════════════════
+    //  UPDATE DASHBOARD
+    // ═══════════════════════════════════════════════
+
+    function updateDashboard() {
+        var totalLiderados = data.liderancas.reduce(function(sum, l) {
+            return sum + (Array.isArray(l.liderados) ? l.liderados.length : 0);
+        }, 0);
+
+        document.getElementById('stat-liderancas').textContent = data.liderancas.length;
+        document.getElementById('stat-liderados').textContent  = totalLiderados;
+        document.getElementById('stat-veiculos').textContent   = data.veiculos.length;
+        document.getElementById('stat-logistica').textContent  = data.logistica.length;
+        document.getElementById('stat-voluntarios').textContent= data.voluntarios.length;
+
+        var alta  = data.liderancas.filter(function(l) { return l.nivelLideranca === 'ALTA';  }).length;
+        var media = data.liderancas.filter(function(l) { return l.nivelLideranca === 'MÉDIA'; }).length;
+        var baixa = data.liderancas.filter(function(l) { return l.nivelLideranca === 'BAIXA'; }).length;
+        var total = data.liderancas.length;
+
+        document.getElementById('nivel-alta').textContent  = alta;
+        document.getElementById('nivel-media').textContent = media;
+        document.getElementById('nivel-baixa').textContent = baixa;
+
+        document.getElementById('progress-alta').style.width  = total > 0 ? (alta  / total * 100) + '%' : '0%';
+        document.getElementById('progress-media').style.width = total > 0 ? (media / total * 100) + '%' : '0%';
+        document.getElementById('progress-baixa').style.width = total > 0 ? (baixa / total * 100) + '%' : '0%';
+
+        var totalAbast = data.veiculos.reduce(function(sum, v) { return sum + (v.abastecimentoSemanal || 0); }, 0);
+        document.getElementById('total-abastecimento').textContent = totalAbast.toFixed(2);
+        document.getElementById('veiculos-ativos').textContent     = data.veiculos.length;
+        document.getElementById('media-veiculo').textContent       = data.veiculos.length > 0
+            ? (totalAbast / data.veiculos.length).toFixed(2) : '0.00';
+
+        document.getElementById('raio-liderancas').textContent = data.liderancas.length;
+        document.getElementById('raio-veiculos').textContent   = data.veiculos.length;
+        document.getElementById('raio-logistica').textContent  = data.logistica.length;
+        document.getElementById('raio-voluntarios').textContent= data.voluntarios.length;
+    }
+
+    // ═══════════════════════════════════════════════
+    //  RENDER FUNCTIONS
+    // ═══════════════════════════════════════════════
+
+    function renderWaLink(phone) {
+        if (!phone) return '<span class="text-sm font-bold">-</span>';
+        var url = formatWaLink(phone);
+        if (url) {
+            return '<a class="wa-link text-sm font-bold" href="' + escapeHtml(url) + '" target="_blank" rel="noopener">📱 ' + escapeHtml(phone) + '</a>';
+        }
+        return '<span class="text-sm font-bold">' + escapeHtml(phone) + '</span>';
+    }
+
+    function renderLiderancas() {
+        var container = document.getElementById('liderancas-list');
+        var query     = (document.getElementById('search-liderancas') || {}).value || '';
+        var filtered  = data.liderancas.filter(function(l) { return matchesSearch(l, query); });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card text-center"><p class="text-muted">' +
+                (query ? 'Nenhuma liderança encontrada para "' + escapeHtml(query) + '"' : 'Nenhuma liderança cadastrada') +
+                '</p></div>';
+            return;
         }
 
-        // Render Raio-X
-        function renderRaioX() {
-            // Resumo de abastecimento
-            const resumoContainer = document.getElementById('resumo-abastecimento');
-            if (data.veiculos.length === 0) {
-                resumoContainer.innerHTML = '<p class="text-center text-muted">Nenhum veículo cadastrado</p>';
-            } else {
-                resumoContainer.innerHTML = data.veiculos.map(v => `
-                    <div class="flex justify-between items-center p-3 bg-secondary rounded mb-2">
-                        <div>
-                            <p class="font-bold">${v.placa} - ${v.modelo}</p>
-                            <p class="text-sm text-muted">${v.motorista}</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="font-bold" style="color: #1e3a8a;">R$ ${v.abastecimentoSemanal.toFixed(2)}</p>
-                            <p class="text-sm text-muted">${v.municipio}</p>
-                        </div>
-                    </div>
-                `).join('');
-            }
+        container.innerHTML = filtered.map(function(l) {
+            var lideradosTags = (Array.isArray(l.liderados) ? l.liderados : []).map(function(nome, idx) {
+                return '<span class="liderado-tag">' + escapeHtml(nome) +
+                    '<button type="button" class="liderado-remove" onclick="removeLiderado(' + l.id + ',' + idx + ')" aria-label="Remover ' + escapeHtml(nome) + '">×</button>' +
+                    '</span>';
+            }).join('');
 
-            // Distribuição por município
-            const municipios = new Set([
-                ...data.liderancas.map(l => l.municipio),
-                ...data.veiculos.map(v => v.municipio),
-                ...data.voluntarios.map(v => v.municipio)
-            ]);
+            return '<div class="card">' +
+                '<div class="flex justify-between items-center mb-4">' +
+                    '<div>' +
+                        '<div class="flex items-center gap-2 mb-2">' +
+                            '<h3 style="font-size:18px;font-weight:bold;">' + escapeHtml(l.nome) + '</h3>' +
+                            '<span class="badge badge-' + escapeHtml(nivelBadgeClass(l.nivelLideranca)) + '">' + escapeHtml(l.nivelLideranca) + '</span>' +
+                        '</div>' +
+                        '<p class="text-sm text-muted">' + escapeHtml(l.municipio) + '</p>' +
+                    '</div>' +
+                    '<div class="flex gap-2">' +
+                        '<button type="button" class="btn btn-secondary btn-small" onclick="editLideranca(' + l.id + ')">✏️ Editar</button>' +
+                        '<button type="button" class="btn btn-danger btn-small"    onclick="deleteLideranca(' + l.id + ')">🗑️ Remover</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="grid-cols-2">' +
+                    '<div><p class="text-sm text-muted">Endereço</p><p class="text-sm font-bold">' + (l.endereco ? escapeHtml(l.endereco) : '-') + '</p></div>' +
+                    '<div><p class="text-sm text-muted">WhatsApp</p>' + renderWaLink(l.whatsapp) + '</div>' +
+                    '<div><p class="text-sm text-muted">Responsável</p><p class="text-sm font-bold">' + escapeHtml(l.responsavel) + '</p></div>' +
+                    '<div><p class="text-sm text-muted">Liderados</p><p class="text-sm font-bold">' + (Array.isArray(l.liderados) ? l.liderados.length : 0) + '</p></div>' +
+                '</div>' +
+                '<div class="liderados-section">' +
+                    '<p class="liderados-title">👤 Liderados</p>' +
+                    '<div class="liderados-tags" id="liderados-tags-' + l.id + '">' +
+                        (lideradosTags || '<span class="text-sm text-muted">Nenhum liderado cadastrado</span>') +
+                    '</div>' +
+                    '<div class="liderado-add-form">' +
+                        '<input type="text" class="liderado-input" id="liderado-input-' + l.id + '" placeholder="Nome do liderado" aria-label="Nome do liderado">' +
+                        '<button type="button" class="btn btn-primary btn-small" onclick="addLiderado(' + l.id + ')">Adicionar</button>' +
+                    '</div>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
 
-            const distribuicaoContainer = document.getElementById('distribuicao-municipios');
-            if (municipios.size === 0) {
-                distribuicaoContainer.innerHTML = '<p class="text-center text-muted">Nenhum dado de município</p>';
-            } else {
-                distribuicaoContainer.innerHTML = Array.from(municipios).sort().map(municipio => {
-                    const lidCount = data.liderancas.filter(l => l.municipio === municipio).length;
-                    const veiCount = data.veiculos.filter(v => v.municipio === municipio).length;
-                    const volCount = data.voluntarios.filter(v => v.municipio === municipio).length;
+    function renderVeiculos() {
+        var container = document.getElementById('veiculos-list');
+        var query     = (document.getElementById('search-veiculos') || {}).value || '';
+        var filtered  = data.veiculos.filter(function(v) { return matchesSearch(v, query); });
 
-                    return `
-                        <div class="flex justify-between items-center p-3 bg-secondary rounded mb-2">
-                            <span class="font-bold">${municipio}</span>
-                            <div class="flex gap-4">
-                                <span class="text-sm"><span class="font-bold">${lidCount}</span> lideranças</span>
-                                <span class="text-sm"><span class="font-bold">${veiCount}</span> veículos</span>
-                                <span class="text-sm"><span class="font-bold">${volCount}</span> voluntários</span>
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card text-center"><p class="text-muted">' +
+                (query ? 'Nenhum veículo encontrado para "' + escapeHtml(query) + '"' : 'Nenhum veículo cadastrado') +
+                '</p></div>';
+            return;
         }
 
-        // Render all pages
-        function renderAllPages() {
-            renderLiderancas();
-            renderVeiculos();
-            renderLogistica();
-            renderVoluntarios();
-            renderRaioX();
+        container.innerHTML = filtered.map(function(v) {
+            return '<div class="card">' +
+                '<div class="flex justify-between items-center mb-4">' +
+                    '<div>' +
+                        '<div class="flex items-center gap-2 mb-2">' +
+                            '<h3 style="font-size:18px;font-weight:bold;">' + escapeHtml(v.placa) + '</h3>' +
+                            '<span class="badge" style="background-color:#dbeafe;color:#1e40af;">' + escapeHtml(v.modelo) + '</span>' +
+                        '</div>' +
+                        '<p class="text-sm text-muted">' + escapeHtml(v.municipio) + '</p>' +
+                    '</div>' +
+                    '<div class="flex gap-2">' +
+                        '<button type="button" class="btn btn-secondary btn-small" onclick="editVeiculo(' + v.id + ')">✏️ Editar</button>' +
+                        '<button type="button" class="btn btn-danger btn-small"    onclick="deleteVeiculo(' + v.id + ')">��️ Remover</button>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="grid-cols-2">' +
+                    '<div><p class="text-sm text-muted">Cor</p><p class="text-sm font-bold">' + (v.cor ? escapeHtml(v.cor) : '-') + '</p></div>' +
+                    '<div><p class="text-sm text-muted">Motorista</p><p class="text-sm font-bold">' + escapeHtml(v.motorista) + '</p></div>' +
+                    '<div><p class="text-sm text-muted">Abastecimento Semanal</p><p class="text-sm font-bold">R$ ' + (v.abastecimentoSemanal || 0).toFixed(2) + '</p></div>' +
+                    '<div><p class="text-sm text-muted">Responsável</p><p class="text-sm font-bold">' + escapeHtml(v.responsavel) + '</p></div>' +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function renderLogistica() {
+        var container = document.getElementById('logistica-list');
+        var query     = (document.getElementById('search-logistica') || {}).value || '';
+        var filtered  = data.logistica.filter(function(item) { return matchesSearch(item, query); });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card text-center"><p class="text-muted">' +
+                (query ? 'Nenhum item encontrado para "' + escapeHtml(query) + '"' : 'Nenhum item de logística cadastrado') +
+                '</p></div>';
+            return;
         }
 
-        // Initialize
-        loadData();
-        updateDashboard();
-        renderAllPages();
+        var grouped = {};
+        filtered.forEach(function(item) {
+            if (!grouped[item.tipo]) grouped[item.tipo] = [];
+            grouped[item.tipo].push(item);
+        });
 
-        // Close modal when clicking outside
-        window.onclick = function(event) {
-            if (event.target.classList.contains('modal')) {
-                event.target.classList.remove('show');
-            }
+        container.innerHTML = Object.entries(grouped).map(function(entry) {
+            var tipo  = entry[0];
+            var items = entry[1];
+            return '<div class="mb-4">' +
+                '<h3 style="font-size:16px;font-weight:bold;margin-bottom:0.75rem;">' +
+                    '<span style="display:inline-block;width:8px;height:8px;background-color:#1e3a8a;border-radius:50%;margin-right:0.5rem;" aria-hidden="true"></span>' +
+                    escapeHtml(tipo) + ' (' + items.length + ')' +
+                '</h3>' +
+                '<div class="space-y-2">' +
+                    items.map(function(item) {
+                        return '<div class="card p-4" style="background-color:#f9fafb;">' +
+                            '<div class="flex justify-between items-center">' +
+                                '<div>' +
+                                    '<p class="font-bold">Quantidade: ' + escapeHtml(String(item.quantidade)) + '</p>' +
+                                    (item.descricao ? '<p class="text-sm text-muted">' + escapeHtml(item.descricao) + '</p>' : '') +
+                                    '<p class="text-sm text-muted">Responsável: ' + escapeHtml(item.responsavel) + '</p>' +
+                                '</div>' +
+                                '<div class="flex gap-2">' +
+                                    '<button type="button" class="btn btn-secondary btn-small" onclick="editLogistica(' + item.id + ')">✏️</button>' +
+                                    '<button type="button" class="btn btn-danger btn-small"    onclick="deleteLogistica(' + item.id + ')">🗑️</button>' +
+                                '</div>' +
+                            '</div>' +
+                        '</div>';
+                    }).join('') +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function renderVoluntarios() {
+        var container = document.getElementById('voluntarios-list');
+        var query     = (document.getElementById('search-voluntarios') || {}).value || '';
+        var filtered  = data.voluntarios.filter(function(v) { return matchesSearch(v, query); });
+
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="card text-center"><p class="text-muted">' +
+                (query ? 'Nenhum voluntário encontrado para "' + escapeHtml(query) + '"' : 'Nenhum voluntário cadastrado') +
+                '</p></div>';
+            return;
         }
+
+        var grouped = {};
+        filtered.forEach(function(vol) {
+            if (!grouped[vol.funcao]) grouped[vol.funcao] = [];
+            grouped[vol.funcao].push(vol);
+        });
+
+        container.innerHTML = Object.entries(grouped).map(function(entry) {
+            var funcao = entry[0];
+            var vols   = entry[1];
+            return '<div class="mb-4">' +
+                '<h3 style="font-size:16px;font-weight:bold;margin-bottom:0.75rem;">' +
+                    '<span style="display:inline-block;width:8px;height:8px;background-color:#1e3a8a;border-radius:50%;margin-right:0.5rem;" aria-hidden="true"></span>' +
+                    escapeHtml(funcao) + ' (' + vols.length + ')' +
+                '</h3>' +
+                '<div class="space-y-3">' +
+                    vols.map(function(vol) {
+                        return '<div class="card p-4" style="background-color:#f9fafb;">' +
+                            '<div class="flex justify-between items-start mb-3">' +
+                                '<div>' +
+                                    '<h4 class="font-bold">' + escapeHtml(vol.nome) + '</h4>' +
+                                    '<p class="text-sm text-muted">' + escapeHtml(vol.municipio) + '</p>' +
+                                '</div>' +
+                                '<div class="flex gap-2">' +
+                                    '<button type="button" class="btn btn-secondary btn-small" onclick="editVoluntario(' + vol.id + ')">✏️ Editar</button>' +
+                                    '<button type="button" class="btn btn-danger btn-small"    onclick="deleteVoluntario(' + vol.id + ')">🗑️</button>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="grid-cols-2">' +
+                                (vol.email    ? '<div><p class="text-sm text-muted">Email</p><p class="text-sm">' + escapeHtml(vol.email) + '</p></div>' : '') +
+                                (vol.whatsapp ? '<div><p class="text-sm text-muted">WhatsApp</p>' + renderWaLink(vol.whatsapp) + '</div>' : '') +
+                                (vol.endereco ? '<div><p class="text-sm text-muted">Endereço</p><p class="text-sm">' + escapeHtml(vol.endereco) + '</p></div>' : '') +
+                                (vol.atividades ? '<div><p class="text-sm text-muted">Atividades</p><p class="text-sm">' + escapeHtml(vol.atividades) + '</p></div>' : '') +
+                            '</div>' +
+                        '</div>';
+                    }).join('') +
+                '</div>' +
+            '</div>';
+        }).join('');
+    }
+
+    function renderRaioX() {
+        // Resumo de abastecimento
+        var resumoContainer = document.getElementById('resumo-abastecimento');
+        if (data.veiculos.length === 0) {
+            resumoContainer.innerHTML = '<p class="text-center text-muted">Nenhum veículo cadastrado</p>';
+        } else {
+            resumoContainer.innerHTML = data.veiculos.map(function(v) {
+                return '<div class="flex justify-between items-center p-3 bg-secondary rounded mb-2">' +
+                    '<div>' +
+                        '<p class="font-bold">' + escapeHtml(v.placa) + ' - ' + escapeHtml(v.modelo) + '</p>' +
+                        '<p class="text-sm text-muted">' + escapeHtml(v.motorista) + '</p>' +
+                    '</div>' +
+                    '<div style="text-align:right;">' +
+                        '<p class="font-bold" style="color:#1e3a8a;">R$ ' + (v.abastecimentoSemanal || 0).toFixed(2) + '</p>' +
+                        '<p class="text-sm text-muted">' + escapeHtml(v.municipio) + '</p>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+
+        // Distribuição por município
+        var municipios = Array.from(new Set([
+            ...data.liderancas.map(function(l) { return l.municipio; }),
+            ...data.veiculos.map(function(v)   { return v.municipio; }),
+            ...data.voluntarios.map(function(v){ return v.municipio; })
+        ].filter(Boolean))).sort();
+
+        var distContainer = document.getElementById('distribuicao-municipios');
+        if (municipios.length === 0) {
+            distContainer.innerHTML = '<p class="text-center text-muted">Nenhum dado de município</p>';
+        } else {
+            distContainer.innerHTML = municipios.map(function(municipio) {
+                var lidCount = data.liderancas.filter(function(l) { return l.municipio === municipio; }).length;
+                var veiCount = data.veiculos.filter(function(v)   { return v.municipio === municipio; }).length;
+                var volCount = data.voluntarios.filter(function(v){ return v.municipio === municipio; }).length;
+                return '<div class="flex justify-between items-center p-3 bg-secondary rounded mb-2">' +
+                    '<span class="font-bold">' + escapeHtml(municipio) + '</span>' +
+                    '<div class="flex gap-4">' +
+                        '<span class="text-sm"><span class="font-bold">' + lidCount + '</span> lideranças</span>' +
+                        '<span class="text-sm"><span class="font-bold">' + veiCount + '</span> veículos</span>' +
+                        '<span class="text-sm"><span class="font-bold">' + volCount + '</span> voluntários</span>' +
+                    '</div>' +
+                '</div>';
+            }).join('');
+        }
+    }
+
+    // ═══════════════════════════════════════════════
+    //  INIT
+    // ═══════════════════════════════════════════════
+
+    loadData();
+    updateDashboard();
+    renderAllPages();
+
     </script>
 </body>
 </html>
